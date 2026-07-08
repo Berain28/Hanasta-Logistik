@@ -61,6 +61,16 @@
       #heroCtas a{width:100% !important;justify-content:center !important;box-sizing:border-box}
       #kalkulator{padding:24px 20px !important}
     }
+    @media (max-width: 1020px){
+      #headerLangToggle{display:none !important}
+    }
+    @media (max-width: 640px){
+      #headerInner{height:64px !important;padding:0 18px !important;gap:12px !important}
+      #headerLogo{width:34px !important;height:34px !important}
+      #brandA{font-size:12px !important;letter-spacing:1.8px !important}
+      #brandB{font-size:12px !important;letter-spacing:1.8px !important}
+      #hamburgerBtn{width:44px !important;height:44px !important;flex:none}
+    }
   </style>
 </helmet>
 
@@ -73,14 +83,14 @@
 
 <!-- ============ HEADER ============ -->
 <header data-screen-label="Header" style="position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(11,29,58,0.08)">
-  <div style="max-width:1240px;margin:0 auto;padding:0 28px;height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px">
-    <a href="#beranda" style="display:flex;align-items:center;gap:12px;white-space:nowrap;flex:none">
-      <span style="display:block;width:42px;height:42px;flex:none">
+  <div id="headerInner" style="max-width:1240px;margin:0 auto;padding:0 28px;height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+    <a href="#beranda" style="display:flex;align-items:center;gap:12px;white-space:nowrap;flex:none;min-width:0">
+      <span id="headerLogo" style="display:block;width:42px;height:42px;flex:none">
         <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-header" shape="rect" placeholder="Logo" hint-size="42px,42px"></x-import>
       </span>
       <span style="display:flex;align-items:baseline;gap:7px;white-space:nowrap">
-        <span style="font-size:14px;font-weight:700;letter-spacing:2.5px;color:#0B1D3A">HANASTA</span>
-        <span style="font-size:14px;font-weight:300;letter-spacing:2.5px;color:#36454F">LOGISTICS</span>
+        <span id="brandA" style="font-size:14px;font-weight:700;letter-spacing:2.5px;color:#0B1D3A">HANASTA</span>
+        <span id="brandB" style="font-size:14px;font-weight:300;letter-spacing:2.5px;color:#36454F">LOGISTICS</span>
       </span>
     </a>
     <nav id="navLinks" style="display:flex;align-items:center;gap:24px;white-space:nowrap">
@@ -91,7 +101,7 @@
       <a href="#kontak" style="font-size:12.5px;letter-spacing:0.7px;font-weight:500;white-space:nowrap;padding:6px 2px;border-bottom:1px solid transparent;transition:color .3s ease,border-color .3s ease" style-hover="color:#36454F;border-color:#36454F">{{ t.navContact }}</a>
     </nav>
     <div style="display:flex;align-items:center;gap:14px;flex:none">
-      <div style="display:flex;align-items:center;gap:2px;border:1px solid rgba(11,29,58,0.18);padding:3px">
+      <div id="headerLangToggle" style="display:flex;align-items:center;gap:2px;border:1px solid rgba(11,29,58,0.18);padding:3px">
         <button onClick="{{ setLangId }}" style="{{ idBtnStyle }}">ID</button>
         <button onClick="{{ setLangEn }}" style="{{ enBtnStyle }}">EN</button>
       </div>
@@ -103,23 +113,33 @@
       </button>
     </div>
   </div>
-  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{ closeMenu }}" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(11,29,58,0.45);backdrop-filter:blur(3px);animation:backdropIn .3s ease both">
-      <nav onClick="{{ stop }}" aria-label="Menu utama" style="position:absolute;top:0;right:0;bottom:0;width:min(320px,85vw);background:#FFFFFF;box-shadow:-20px 0 60px rgba(11,29,58,0.25);padding:24px 28px 32px;display:flex;flex-direction:column;gap:4px;animation:drawerIn .35s cubic-bezier(0.22,1,0.36,1) both;overflow-y:auto">
-        <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
-          <button onClick="{{ closeMenu }}" aria-label="Tutup menu" style="width:44px;height:44px;background:none;border:1px solid rgba(11,29,58,0.18);color:#0B1D3A;font-size:16px;cursor:pointer;transition:background .3s ease,color .3s ease" style-hover="background:#0B1D3A;color:#E5E4E2">✕</button>
-        </div>
-        <a href="#beranda" onClick="{{ closeMenu }}" style="font-size:16px;font-weight:500;padding:14px 4px;border-bottom:1px solid rgba(11,29,58,0.08);transition:padding-left .3s ease,color .3s ease" style-hover="padding-left:12px;color:#36454F">{{ t.navHome }}</a>
-        <a href="#tentang" onClick="{{ closeMenu }}" style="font-size:16px;font-weight:500;padding:14px 4px;border-bottom:1px solid rgba(11,29,58,0.08);transition:padding-left .3s ease,color .3s ease" style-hover="padding-left:12px;color:#36454F">{{ t.navAbout }}</a>
-        <a href="#artikel" onClick="{{ closeMenu }}" style="font-size:16px;font-weight:500;padding:14px 4px;border-bottom:1px solid rgba(11,29,58,0.08);transition:padding-left .3s ease,color .3s ease" style-hover="padding-left:12px;color:#36454F">{{ t.navArticles }}</a>
-        <a href="#kemitraan" onClick="{{ closeMenu }}" style="font-size:16px;font-weight:500;padding:14px 4px;border-bottom:1px solid rgba(11,29,58,0.08);transition:padding-left .3s ease,color .3s ease" style-hover="padding-left:12px;color:#36454F">{{ t.navPartner }}</a>
-        <a href="#faq" onClick="{{ closeMenu }}" style="font-size:16px;font-weight:500;padding:14px 4px;border-bottom:1px solid rgba(11,29,58,0.08);transition:padding-left .3s ease,color .3s ease" style-hover="padding-left:12px;color:#36454F">FAQ</a>
-        <a href="#kontak" onClick="{{ closeMenu }}" style="font-size:16px;font-weight:500;padding:14px 4px;border-bottom:1px solid rgba(11,29,58,0.08);transition:padding-left .3s ease,color .3s ease" style-hover="padding-left:12px;color:#36454F">{{ t.navContact }}</a>
-        <a href="#kalkulator" onClick="{{ closeMenu }}" style="margin-top:24px;display:inline-flex;justify-content:center;background:#0B1D3A;color:#FFFFFF;font-size:14px;font-weight:500;letter-spacing:0.8px;padding:16px 24px">{{ t.headerCta }}</a>
+</header>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;top:0;left:0;right:0;bottom:0;z-index:70;background:#0B1D3A;animation:drawerIn .4s cubic-bezier(0.22,1,0.36,1) both;display:flex;flex-direction:column;overflow-y:auto">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid rgba(229,228,226,0.12)">
+        <span style="display:flex;align-items:baseline;gap:6px">
+          <span style="font-size:13px;font-weight:700;letter-spacing:2px;color:#E5E4E2">HANASTA</span>
+          <span style="font-size:13px;font-weight:300;letter-spacing:2px;color:rgba(229,228,226,0.6)">LOGISTICS</span>
+        </span>
+        <button onClick="{{ closeMenu }}" aria-label="Tutup menu" style="width:44px;height:44px;background:none;border:1px solid rgba(229,228,226,0.3);color:#E5E4E2;font-size:16px;cursor:pointer;transition:background .3s ease,color .3s ease" style-hover="background:#E5E4E2;color:#0B1D3A">✕</button>
+      </div>
+      <nav aria-label="Menu utama" style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:32px 28px;gap:2px">
+        <a href="#beranda" onClick="{{ closeMenu }}" style="font-size:clamp(20px,5.5vw,26px);font-weight:600;letter-spacing:-0.3px;color:#E5E4E2;padding:13px 4px;border-bottom:1px solid rgba(229,228,226,0.1);transition:padding-left .3s ease,color .3s ease;animation:fadeUp .4s ease .05s both" style-hover="padding-left:14px;color:#FFFFFF">{{ t.navHome }}</a>
+        <a href="#tentang" onClick="{{ closeMenu }}" style="font-size:clamp(20px,5.5vw,26px);font-weight:600;letter-spacing:-0.3px;color:#E5E4E2;padding:13px 4px;border-bottom:1px solid rgba(229,228,226,0.1);transition:padding-left .3s ease,color .3s ease;animation:fadeUp .4s ease .1s both" style-hover="padding-left:14px;color:#FFFFFF">{{ t.navAbout }}</a>
+        <a href="#artikel" onClick="{{ closeMenu }}" style="font-size:clamp(20px,5.5vw,26px);font-weight:600;letter-spacing:-0.3px;color:#E5E4E2;padding:13px 4px;border-bottom:1px solid rgba(229,228,226,0.1);transition:padding-left .3s ease,color .3s ease;animation:fadeUp .4s ease .15s both" style-hover="padding-left:14px;color:#FFFFFF">{{ t.navArticles }}</a>
+        <a href="#kemitraan" onClick="{{ closeMenu }}" style="font-size:clamp(20px,5.5vw,26px);font-weight:600;letter-spacing:-0.3px;color:#E5E4E2;padding:13px 4px;border-bottom:1px solid rgba(229,228,226,0.1);transition:padding-left .3s ease,color .3s ease;animation:fadeUp .4s ease .2s both" style-hover="padding-left:14px;color:#FFFFFF">{{ t.navPartner }}</a>
+        <a href="#faq" onClick="{{ closeMenu }}" style="font-size:clamp(20px,5.5vw,26px);font-weight:600;letter-spacing:-0.3px;color:#E5E4E2;padding:13px 4px;border-bottom:1px solid rgba(229,228,226,0.1);transition:padding-left .3s ease,color .3s ease;animation:fadeUp .4s ease .25s both" style-hover="padding-left:14px;color:#FFFFFF">FAQ</a>
+        <a href="#kontak" onClick="{{ closeMenu }}" style="font-size:clamp(20px,5.5vw,26px);font-weight:600;letter-spacing:-0.3px;color:#E5E4E2;padding:13px 4px;border-bottom:1px solid rgba(229,228,226,0.1);transition:padding-left .3s ease,color .3s ease;animation:fadeUp .4s ease .3s both" style-hover="padding-left:14px;color:#FFFFFF">{{ t.navContact }}</a>
       </nav>
+      <div style="padding:0 28px 36px;display:flex;flex-direction:column;gap:18px;animation:fadeUp .4s ease .35s both">
+        <a href="#kalkulator" onClick="{{ closeMenu }}" style="display:inline-flex;justify-content:center;background:#E5E4E2;color:#0B1D3A;font-size:14px;font-weight:600;letter-spacing:1px;padding:17px 24px;transition:background .3s ease" style-hover="background:#FFFFFF;color:#0B1D3A">{{ t.headerCta }}</a>
+        <div style="display:flex;justify-content:center;gap:2px;border:1px solid rgba(229,228,226,0.3);padding:3px;align-self:center">
+          <button onClick="{{ setLangId }}" style="{{ idBtnStyleDark }}">ID</button>
+          <button onClick="{{ setLangEn }}" style="{{ enBtnStyleDark }}">EN</button>
+        </div>
+      </div>
     </div>
   </sc-if>
-</header>
 
 <!-- ============ HERO ============ -->
 <section id="beranda" data-screen-label="Beranda / Hero" style="background:#FFFFFF;padding:160px 28px 100px;scroll-margin-top:76px">
@@ -1002,6 +1022,8 @@ class Component extends DCLogic {
       setLangEn: () => this.setState({ lang: 'en' }),
       idBtnStyle: lang === 'id' ? active : idle,
       enBtnStyle: lang === 'en' ? active : idle,
+      idBtnStyleDark: btnBase + (lang === 'id' ? 'background:#E5E4E2;color:#0B1D3A;' : 'background:transparent;color:rgba(229,228,226,0.7);'),
+      enBtnStyleDark: btnBase + (lang === 'en' ? 'background:#E5E4E2;color:#0B1D3A;' : 'background:transparent;color:rgba(229,228,226,0.7);'),
       waLink: waUrl(wa, t.waGeneral),
       waPartnerLink: waUrl(wa, t.waPartner),
       waTrackLink: waUrl(waCC, t.waTrack),
