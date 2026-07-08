@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80">
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=1200&q=80">
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1200&q=80">
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80">
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80">
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=900&q=80">
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80">
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=900&q=80">
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=900&q=80">
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80">
+  <meta name="ext-resource-dependency" content="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=80">
+  <meta name="description" content="Hanasta Logistics (Hanalog.id) adalah spesialis pengiriman kargo besar B2B ke seluruh Indonesia dan mancanegara. Kargo udara mulai 10kg, darat dan laut mulai 100kg.">
+  <style>
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Helvetica Neue',Helvetica,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:#FAFAFA;color:#0B1D3A;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    a{color:#0B1D3A;text-decoration:none;transition:color .3s ease}
+    a:hover{color:#36454F}
+    input,select,textarea{font-family:inherit}
+    ::selection{background:#0B1D3A;color:#E5E4E2}
+    #artikelRail{scrollbar-width:none}
+    #artikelRail::-webkit-scrollbar{display:none}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+    @keyframes barFill{from{width:0%}to{width:100%}}
+    @media (max-width: 1020px){
+      #navLinks{display:none !important}
+      #headerCta{display:none !important}
+      #hamburgerBtn{display:flex !important}
+      #heroGrid{grid-template-columns:1fr !important;gap:48px !important}
+      #about1Grid{grid-template-columns:1fr !important;gap:44px !important}
+      #about2Grid{grid-template-columns:1fr !important;gap:44px !important}
+      #about3Grid{grid-template-columns:1fr !important;gap:44px !important}
+      #about3Img{order:2}
+      #partnerGrid{grid-template-columns:1fr !important;gap:44px !important}
+      #contactGrid{grid-template-columns:1fr !important;gap:56px !important}
+      #footerGrid{grid-template-columns:1fr !important;gap:40px !important}
+      #socialGrid{grid-template-columns:1fr 1fr !important}
+    }
+  </style>
+</helmet>
+
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="#0B1D3A"></rect>
+    <text x="50" y="58" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="2" fill="#E5E4E2">HL</text>
+  </svg>
+</template>
+
+<!-- ============ HEADER ============ -->
+<header data-screen-label="Header" style="position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(11,29,58,0.08)">
+  <div style="max-width:1240px;margin:0 auto;padding:0 28px;height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+    <a href="#beranda" style="display:flex;align-items:center;gap:12px;white-space:nowrap;flex:none">
+      <span style="display:block;width:42px;height:42px;flex:none">
+        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-header" shape="rect" placeholder="Logo" hint-size="42px,42px"></x-import>
+      </span>
+      <span style="display:flex;align-items:baseline;gap:7px;white-space:nowrap">
+        <span style="font-size:14px;font-weight:700;letter-spacing:2.5px;color:#0B1D3A">HANASTA</span>
+        <span style="font-size:14px;font-weight:300;letter-spacing:2.5px;color:#36454F">LOGISTICS</span>
+      </span>
+    </a>
+    <nav id="navLinks" style="display:flex;align-items:center;gap:24px;white-space:nowrap">
+      <a href="#beranda" style="font-size:12.5px;letter-spacing:0.7px;font-weight:500;white-space:nowrap;padding:6px 2px;border-bottom:1px solid transparent;transition:color .3s ease,border-color .3s ease" style-hover="color:#36454F;border-color:#36454F">{{ t.navHome }}</a>
+      <a href="#tentang" style="font-size:12.5px;letter-spacing:0.7px;font-weight:500;white-space:nowrap;padding:6px 2px;border-bottom:1px solid transparent;transition:color .3s ease,border-color .3s ease" style-hover="color:#36454F;border-color:#36454F">{{ t.navAbout }}</a>
+      <a href="#artikel" style="font-size:12.5px;letter-spacing:0.7px;font-weight:500;white-space:nowrap;padding:6px 2px;border-bottom:1px solid transparent;transition:color .3s ease,border-color .3s ease" style-hover="color:#36454F;border-color:#36454F">{{ t.navArticles }}</a>
+      <a href="#kemitraan" style="font-size:12.5px;letter-spacing:0.7px;font-weight:500;white-space:nowrap;padding:6px 2px;border-bottom:1px solid transparent;transition:color .3s ease,border-color .3s ease" style-hover="color:#36454F;border-color:#36454F">{{ t.navPartner }}</a>
+      <a href="#kontak" style="font-size:12.5px;letter-spacing:0.7px;font-weight:500;white-space:nowrap;padding:6px 2px;border-bottom:1px solid transparent;transition:color .3s ease,border-color .3s ease" style-hover="color:#36454F;border-color:#36454F">{{ t.navContact }}</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:14px;flex:none">
+      <div style="display:flex;align-items:center;gap:2px;border:1px solid rgba(11,29,58,0.18);padding:3px">
+        <button onClick="{{ setLangId }}" style="{{ idBtnStyle }}">ID</button>
+        <button onClick="{{ setLangEn }}" style="{{ enBtnStyle }}">EN</button>
+      </div>
+      <a id="headerCta" href="#kalkulator" style="display:inline-flex;align-items:center;background:#0B1D3A;color:#FFFFFF;font-size:12.5px;font-weight:500;letter-spacing:0.7px;padding:11px 20px;white-space:nowrap;transition:background .35s ease,transform .35s ease,box-shadow .35s ease" style-hover="background:#36454F;color:#FFFFFF;transform:translateY(-1px);box-shadow:0 8px 20px rgba(11,29,58,0.16)">{{ t.headerCta }}</a>
+      <button id="hamburgerBtn" onClick="{{ toggleMenu }}" aria-label="Menu" style="display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;background:none;border:1px solid rgba(11,29,58,0.18);cursor:pointer;padding:10px">
+        <span style="display:block;height:1.5px;background:#0B1D3A;width:100%"></span>
+        <span style="display:block;height:1.5px;background:#0B1D3A;width:100%"></span>
+        <span style="display:block;height:1.5px;background:#0B1D3A;width:100%"></span>
+      </button>
+    </div>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <nav style="background:#FFFFFF;border-bottom:1px solid rgba(11,29,58,0.08);padding:16px 28px 28px;display:flex;flex-direction:column;gap:4px">
+      <a href="#beranda" onClick="{{ closeMenu }}" style="font-size:16px;font-weight:500;padding:12px 0;border-bottom:1px solid rgba(11,29,58,0.06)">{{ t.navHome }}</a>
+      <a href="#tentang" onClick="{{ closeMenu }}" style="font-size:16px;font-weight:500;padding:12px 0;border-bottom:1px solid rgba(11,29,58,0.06)">{{ t.navAbout }}</a>
+      <a href="#artikel" onClick="{{ closeMenu }}" style="font-size:16px;font-weight:500;padding:12px 0;border-bottom:1px solid rgba(11,29,58,0.06)">{{ t.navArticles }}</a>
+      <a href="#kemitraan" onClick="{{ closeMenu }}" style="font-size:16px;font-weight:500;padding:12px 0;border-bottom:1px solid rgba(11,29,58,0.06)">{{ t.navPartner }}</a>
+      <a href="#kontak" onClick="{{ closeMenu }}" style="font-size:16px;font-weight:500;padding:12px 0;border-bottom:1px solid rgba(11,29,58,0.06)">{{ t.navContact }}</a>
+      <a href="#kalkulator" onClick="{{ closeMenu }}" style="margin-top:20px;display:inline-flex;justify-content:center;background:#0B1D3A;color:#FFFFFF;font-size:14px;font-weight:500;letter-spacing:0.8px;padding:15px 24px">{{ t.headerCta }}</a>
+    </nav>
+  </sc-if>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="beranda" data-screen-label="Beranda / Hero" style="background:#FFFFFF;padding:160px 28px 100px;scroll-margin-top:76px">
+  <div id="heroGrid" style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.618fr 1fr;gap:64px;align-items:center">
+    <div style="animation:fadeUp .8s ease both">
+      <p style="margin:0 0 22px;font-size:12px;letter-spacing:4px;font-weight:600;color:#36454F;text-transform:uppercase">{{ t.heroEyebrow }}</p>
+      <h1 style="margin:0 0 28px;font-size:clamp(38px,5vw,68px);line-height:1.06;font-weight:700;letter-spacing:-1.5px;color:#0B1D3A;text-wrap:balance">{{ t.heroTitle }}</h1>
+      <p style="margin:0 0 40px;font-size:clamp(16px,1.5vw,19px);line-height:1.7;color:#36454F;max-width:540px;text-wrap:pretty">{{ t.heroSub }}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+        <a href="{{ waLink }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;background:#0B1D3A;color:#FFFFFF;font-size:14px;font-weight:600;letter-spacing:1px;padding:18px 36px;transition:background .35s ease,transform .35s ease,box-shadow .35s ease" style-hover="background:#36454F;color:#FFFFFF;transform:translateY(-2px);box-shadow:0 14px 30px rgba(11,29,58,0.18)">{{ t.heroCta }}</a>
+        <a href="#layanan" style="display:inline-flex;align-items:center;font-size:14px;font-weight:500;letter-spacing:1px;padding:18px 28px;border:1px solid rgba(11,29,58,0.25);transition:border-color .35s ease,background .35s ease" style-hover="border-color:#0B1D3A;background:#FAFAFA">{{ t.heroCta2 }}</a>
+      </div>
+    </div>
+    <div style="animation:fadeUp .8s ease .15s both">
+      <div style="position:relative">
+        <div style="position:absolute;top:-16px;right:-16px;width:100%;height:100%;border:1px solid rgba(11,29,58,0.2)"></div>
+        <div style="position:relative;width:100%;height:clamp(320px,40vw,500px);overflow:hidden;background:#0B1D3A">
+          <sc-for list="{{ heroSlides }}" as="s" hint-placeholder-count="4">
+            <div role="img" aria-label="{{ s.alt }}" style="{{ s.style }}"></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:22px">
+        <sc-for list="{{ heroDots }}" as="d" hint-placeholder-count="4">
+          <button onClick="{{ d.go }}" aria-label="{{ d.label }}" style="{{ d.trackStyle }}">
+            <span style="{{ d.fillStyle }}"></span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYANAN ============ -->
+<section id="layanan" data-screen-label="Layanan" style="background:#FAFAFA;padding:100px 28px;scroll-margin-top:76px">
+  <div style="max-width:1240px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:1fr;gap:16px;max-width:680px;margin-bottom:60px">
+      <p style="margin:0;font-size:12px;letter-spacing:4px;font-weight:600;color:#36454F;text-transform:uppercase">{{ t.svcEyebrow }}</p>
+      <h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.15;font-weight:700;letter-spacing:-0.8px;text-wrap:balance">{{ t.svcTitle }}</h2>
+      <p style="margin:0;font-size:16px;line-height:1.75;color:#36454F;text-wrap:pretty">{{ t.svcSub }}</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:rgba(11,29,58,0.1);border:1px solid rgba(11,29,58,0.1)">
+      <sc-for list="{{ services }}" as="s" hint-placeholder-count="4">
+        <div style="background:#FFFFFF;padding:42px 34px;display:flex;flex-direction:column;gap:0;transition:background .35s ease,transform .35s ease,box-shadow .35s ease" style-hover="background:#FCFCFC;transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,29,58,0.1)">
+          <div style="margin-bottom:26px;height:44px;display:flex;align-items:center">{{ s.icon }}</div>
+          <p style="margin:0 0 10px;font-size:11px;letter-spacing:2px;font-weight:700;color:rgba(11,29,58,0.55);text-transform:uppercase">{{ s.tag }}</p>
+          <h3 style="margin:0 0 14px;font-size:19px;font-weight:600;letter-spacing:0.2px;min-height:52px">{{ s.title }}</h3>
+          <p style="margin:0 0 24px;font-size:14.5px;line-height:1.75;color:#36454F;text-wrap:pretty;flex:1">{{ s.desc }}</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto">
+            <sc-for list="{{ s.chips }}" as="c" hint-placeholder-count="2">
+              <span style="font-size:10.5px;letter-spacing:1.5px;font-weight:700;color:#0B1D3A;border:1px solid rgba(11,29,58,0.22);border-radius:999px;padding:6px 14px;transition:background .3s ease,color .3s ease,border-color .3s ease;cursor:default" style-hover="background:#0B1D3A;color:#E5E4E2;border-color:#0B1D3A">{{ c }}</span>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TENTANG ============ -->
+<section id="tentang" data-screen-label="Tentang Kami" style="background:#FFFFFF;padding:100px 28px;scroll-margin-top:76px">
+  <div style="max-width:1240px;margin:0 auto">
+
+    <!-- Blok 1: Intro kiri, gambar kanan -->
+    <div id="about1Grid" style="display:grid;grid-template-columns:1.618fr 1fr;gap:72px;align-items:center;margin-bottom:96px">
+      <div>
+        <p style="margin:0 0 18px;font-size:12px;letter-spacing:4px;font-weight:600;color:#36454F;text-transform:uppercase">{{ t.aboutEyebrow }}</p>
+        <h2 style="margin:0 0 24px;font-size:clamp(28px,3.4vw,44px);line-height:1.15;font-weight:700;letter-spacing:-0.8px;text-wrap:balance">{{ t.aboutTitle }}</h2>
+        <p style="margin:0;font-size:17px;line-height:1.85;color:#36454F;max-width:600px;text-wrap:pretty">{{ t.aboutIntro }}</p>
+      </div>
+      <div style="position:relative">
+        <div style="position:absolute;top:-16px;right:-16px;width:100%;height:100%;border:1px solid rgba(11,29,58,0.2)"></div>
+        <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1000&q=80" alt="{{ t.aboutImgAlt }}" style="position:relative;display:block;width:100%;height:clamp(280px,26vw,340px);object-fit:cover;filter:saturate(0.7) contrast(1.05)">
+      </div>
+    </div>
+
+    <!-- Blok 2: Visi kiri, Misi kanan -->
+    <div id="about2Grid" style="display:grid;grid-template-columns:1fr 1.618fr;gap:44px;align-items:stretch;padding:64px 0;border-top:1px solid rgba(11,29,58,0.1);border-bottom:1px solid rgba(11,29,58,0.1);margin-bottom:96px">
+      <div style="background:#FAFAFA;border:1px solid rgba(11,29,58,0.12);padding:38px 34px;display:flex;flex-direction:column;gap:18px;transition:background .35s ease,transform .35s ease,box-shadow .35s ease" style-hover="background:#FFFFFF;transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,29,58,0.08)">
+        <span style="width:44px;height:44px;background:#0B1D3A;display:inline-flex;align-items:center;justify-content:center;flex:none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5E4E2" stroke-width="1.5"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        </span>
+        <p style="margin:0;font-size:12px;letter-spacing:3px;font-weight:700;text-transform:uppercase;color:#36454F">{{ t.visiLabel }}</p>
+        <p style="margin:0;font-size:16.5px;line-height:1.8;color:#0B1D3A;font-weight:500;text-wrap:pretty">{{ t.visiText }}</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;justify-content:center">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span style="width:44px;height:44px;background:rgba(11,29,58,0.06);display:inline-flex;align-items:center;justify-content:center;flex:none">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1D3A" stroke-width="1.5"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.4" fill="#0B1D3A"></circle></svg>
+          </span>
+          <p style="margin:0;font-size:12px;letter-spacing:3px;font-weight:700;text-transform:uppercase;color:#36454F">{{ t.misiLabel }}</p>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ misi }}" as="m" hint-placeholder-count="3">
+            <div style="display:flex;gap:18px;align-items:center;padding:16px 6px;border-bottom:1px solid rgba(11,29,58,0.08);transition:background .3s ease" style-hover="background:rgba(11,29,58,0.025)">
+              <span style="font-size:12px;font-weight:700;color:#36454F;flex:none;border:1px solid rgba(11,29,58,0.25);width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;transition:background .3s ease,color .3s ease,border-color .3s ease" style-hover="background:#0B1D3A;color:#E5E4E2;border-color:#0B1D3A">{{ m.num }}</span>
+              <p style="margin:0;font-size:15px;line-height:1.6;color:#36454F">{{ m.text }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blok 3: Gambar kiri, Mengapa Kami kanan -->
+    <div id="about3Grid" style="display:grid;grid-template-columns:1.618fr 1fr;gap:64px;align-items:center">
+      <div>
+        <p style="margin:0 0 18px;font-size:12px;letter-spacing:4px;font-weight:600;color:#36454F;text-transform:uppercase">{{ t.whyLabel }}</p>
+        <h3 style="margin:0 0 20px;font-size:clamp(24px,2.8vw,34px);line-height:1.2;font-weight:700;letter-spacing:-0.5px">{{ t.whyTitle }}</h3>
+        <p style="margin:0 0 30px;font-size:16px;line-height:1.85;color:#36454F;max-width:600px;text-wrap:pretty">{{ t.whyText }}</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:480px">
+          <div style="border:1px solid rgba(11,29,58,0.15);padding:20px 22px;transition:border-color .3s ease,transform .3s ease,box-shadow .3s ease" style-hover="border-color:#0B1D3A;transform:translateY(-3px);box-shadow:0 12px 26px rgba(11,29,58,0.08)">
+            <span style="display:block;font-size:24px;font-weight:700;letter-spacing:-0.5px;color:#0B1D3A">99.8%</span>
+            <span style="display:block;font-size:11px;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;color:rgba(54,69,79,0.7);margin-top:6px">{{ t.statLegal }}</span>
+          </div>
+          <div style="border:1px solid rgba(11,29,58,0.15);padding:20px 22px;transition:border-color .3s ease,transform .3s ease,box-shadow .3s ease" style-hover="border-color:#0B1D3A;transform:translateY(-3px);box-shadow:0 12px 26px rgba(11,29,58,0.08)">
+            <span style="display:block;font-size:24px;font-weight:700;letter-spacing:-0.5px;color:#0B1D3A">100%</span>
+            <span style="display:block;font-size:11px;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;color:rgba(54,69,79,0.7);margin-top:6px">{{ t.statIns }}</span>
+          </div>
+        </div>
+      </div>
+      <div id="about3Img" style="position:relative">
+        <div style="position:absolute;bottom:-16px;right:-16px;width:100%;height:100%;border:1px solid rgba(11,29,58,0.2)"></div>
+        <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1000&q=80" alt="{{ t.whyImgAlt }}" style="position:relative;display:block;width:100%;height:clamp(280px,28vw,400px);object-fit:cover;filter:saturate(0.7) contrast(1.05)">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ ARTIKEL ============ -->
+<section id="artikel" data-screen-label="Artikel" style="background:#FAFAFA;padding:100px 0;scroll-margin-top:76px">
+  <div style="max-width:1240px;margin:0 auto;padding:0 28px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:52px">
+    <div>
+      <p style="margin:0 0 18px;font-size:12px;letter-spacing:4px;font-weight:600;color:#36454F;text-transform:uppercase">{{ t.artEyebrow }}</p>
+      <h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.15;font-weight:700;letter-spacing:-0.8px">{{ t.artTitle }}</h2>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button onClick="{{ railPrev }}" aria-label="Sebelumnya" style="width:52px;height:52px;background:#FFFFFF;border:1px solid rgba(11,29,58,0.18);color:#0B1D3A;font-size:18px;cursor:pointer;transition:background .3s ease,color .3s ease" style-hover="background:#0B1D3A;color:#E5E4E2">←</button>
+      <button onClick="{{ railNext }}" aria-label="Selanjutnya" style="width:52px;height:52px;background:#FFFFFF;border:1px solid rgba(11,29,58,0.18);color:#0B1D3A;font-size:18px;cursor:pointer;transition:background .3s ease,color .3s ease" style-hover="background:#0B1D3A;color:#E5E4E2">→</button>
+    </div>
+  </div>
+  <div id="artikelRail" ref="{{ railRef }}" style="display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px calc(max(28px, (100vw - 1240px) / 2 + 28px)) 12px;scroll-padding-left:calc(max(28px, (100vw - 1240px) / 2 + 28px))">
+    <sc-for list="{{ articles }}" as="a" hint-placeholder-count="7">
+      <article style="flex:none;width:clamp(280px,28vw,384px);scroll-snap-align:start;background:#FFFFFF;border:1px solid rgba(11,29,58,0.1);display:flex;flex-direction:column;transition:transform .35s ease,box-shadow .35s ease" style-hover="transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,29,58,0.1)">
+        <div role="img" aria-label="{{ a.title }}" style="{{ a.imgStyle }}"></div>
+        <div style="padding:30px 30px 34px;display:flex;flex-direction:column;gap:14px;flex:1">
+          <span style="font-size:11px;font-weight:700;letter-spacing:2px;color:rgba(11,29,58,0.45);text-transform:uppercase">{{ a.tag }}</span>
+          <h3 style="margin:0;font-size:19px;line-height:1.35;font-weight:600;letter-spacing:-0.2px;text-wrap:balance;min-height:77px">{{ a.title }}</h3>
+          <p style="margin:0;font-size:14px;line-height:1.7;color:#36454F;flex:1;text-wrap:pretty">{{ a.excerpt }}</p>
+          <button onClick="{{ a.open }}" style="align-self:flex-start;background:none;border:none;border-bottom:1px solid #0B1D3A;padding:0 0 4px;font-size:13px;font-weight:600;letter-spacing:1.5px;color:#0B1D3A;cursor:pointer;text-transform:uppercase;transition:color .3s ease,border-color .3s ease" style-hover="color:#36454F;border-color:#36454F">{{ t.readMore }}</button>
+        </div>
+      </article>
+    </sc-for>
+  </div>
+</section>
+
+<!-- ============ KEMITRAAN ============ -->
+<section id="kemitraan" data-screen-label="Kemitraan" style="background:#0B1D3A;padding:110px 28px;scroll-margin-top:76px">
+  <div id="partnerGrid" style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.618fr 1fr;gap:72px;align-items:center">
+    <div>
+      <p style="margin:0 0 20px;font-size:12px;letter-spacing:4px;font-weight:600;color:rgba(229,228,226,0.6);text-transform:uppercase">{{ t.partnerEyebrow }}</p>
+      <h2 style="margin:0 0 24px;font-size:clamp(30px,4vw,52px);line-height:1.12;font-weight:700;letter-spacing:-1px;color:#E5E4E2;text-wrap:balance">{{ t.partnerTitle }}</h2>
+      <p style="margin:0 0 36px;font-size:16.5px;line-height:1.8;color:rgba(229,228,226,0.75);max-width:600px;text-wrap:pretty">{{ t.partnerText }}</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 32px;margin-bottom:44px">
+        <sc-for list="{{ partnerPoints }}" as="p" hint-placeholder-count="4">
+          <div style="display:flex;gap:14px;align-items:baseline">
+            <span style="flex:none;width:22px;height:22px;border:1px solid rgba(229,228,226,0.4);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#E5E4E2;font-size:11px">✓</span>
+            <span style="font-size:14.5px;line-height:1.6;color:rgba(229,228,226,0.9)">{{ p }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <a href="{{ waPartnerLink }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;background:#E5E4E2;color:#0B1D3A;font-size:14px;font-weight:600;letter-spacing:1px;padding:18px 40px;transition:background .35s ease,transform .35s ease" style-hover="background:#FFFFFF;color:#0B1D3A;transform:translateY(-2px)">{{ t.partnerCta }}</a>
+    </div>
+    <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(229,228,226,0.15);padding:44px 38px;display:flex;flex-direction:column;gap:28px">
+      <p style="margin:0;font-size:11.5px;letter-spacing:3px;font-weight:700;text-transform:uppercase;color:rgba(229,228,226,0.5)">{{ t.partnerCardLabel }}</p>
+      <p style="margin:0;font-size:15px;line-height:1.8;color:rgba(229,228,226,0.9);text-wrap:pretty">{{ t.partnerCardText }}</p>
+      <div style="height:1px;background:rgba(229,228,226,0.15)"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;text-align:center">
+        <div>
+          <span style="display:block;font-size:22px;font-weight:700;color:#FFFFFF;letter-spacing:-0.5px">10kg+</span>
+          <span style="display:block;font-size:10.5px;letter-spacing:1.5px;color:rgba(229,228,226,0.55);text-transform:uppercase;margin-top:6px">{{ t.stat1 }}</span>
+        </div>
+        <div>
+          <span style="display:block;font-size:22px;font-weight:700;color:#FFFFFF;letter-spacing:-0.5px">24/7</span>
+          <span style="display:block;font-size:10.5px;letter-spacing:1.5px;color:rgba(229,228,226,0.55);text-transform:uppercase;margin-top:6px">{{ t.stat2 }}</span>
+        </div>
+        <div>
+          <span style="display:block;font-size:22px;font-weight:700;color:#FFFFFF;letter-spacing:-0.5px">B2B</span>
+          <span style="display:block;font-size:10.5px;letter-spacing:1.5px;color:rgba(229,228,226,0.55);text-transform:uppercase;margin-top:6px">{{ t.stat3 }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" data-screen-label="FAQ" style="background:#FFFFFF;padding:100px 28px;scroll-margin-top:76px">
+  <div style="max-width:820px;margin:0 auto">
+    <p style="margin:0 0 18px;font-size:12px;letter-spacing:4px;font-weight:600;color:#36454F;text-transform:uppercase;text-align:center">{{ t.faqEyebrow }}</p>
+    <h2 style="margin:0 0 56px;font-size:clamp(28px,3.4vw,44px);line-height:1.15;font-weight:700;letter-spacing:-0.8px;text-align:center;text-wrap:balance">{{ t.faqTitle }}</h2>
+    <div style="display:flex;flex-direction:column;border-top:1px solid rgba(11,29,58,0.12)">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+        <div style="border-bottom:1px solid rgba(11,29,58,0.12)">
+          <button onClick="{{ f.toggle }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:none;padding:24px 4px;cursor:pointer;text-align:left;transition:color .3s ease" style-hover="color:#36454F">
+            <span style="font-size:16.5px;font-weight:600;color:inherit;line-height:1.5">{{ f.q }}</span>
+            <span style="flex:none;font-size:18px;font-weight:300;color:#36454F">{{ f.sign }}</span>
+          </button>
+          <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;padding:0 4px 26px;font-size:15px;line-height:1.8;color:#36454F;max-width:700px;text-wrap:pretty;animation:fadeUp .35s ease both">{{ f.a }}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAK ============ -->
+<section id="kontak" data-screen-label="Hubungi Kami" style="background:#FAFAFA;padding:100px 28px;scroll-margin-top:76px">
+  <div style="max-width:1240px;margin:0 auto">
+    <div style="max-width:680px;margin-bottom:60px">
+      <p style="margin:0 0 18px;font-size:12px;letter-spacing:4px;font-weight:600;color:#36454F;text-transform:uppercase">{{ t.contactEyebrow }}</p>
+      <h2 style="margin:0 0 20px;font-size:clamp(28px,3.4vw,44px);line-height:1.15;font-weight:700;letter-spacing:-0.8px;text-wrap:balance">{{ t.contactTitle }}</h2>
+      <p style="margin:0;font-size:16px;line-height:1.8;color:#36454F;text-wrap:pretty">{{ t.contactText }}</p>
+    </div>
+
+    <div id="contactGrid" style="display:grid;grid-template-columns:1fr 1.618fr;gap:56px;align-items:start">
+
+      <!-- Kolom kiri: saluran kontak + lacak -->
+      <div style="display:flex;flex-direction:column;gap:48px">
+        <div>
+          <p style="margin:0 0 22px;font-size:12px;letter-spacing:3px;font-weight:700;text-transform:uppercase;color:#36454F">{{ t.channelsLabel }}</p>
+          <div id="socialGrid" style="display:grid;grid-template-columns:1fr;gap:10px">
+            <sc-for list="{{ socials }}" as="s" hint-placeholder-count="7">
+              <a href="{{ s.href }}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:16px;background:#FFFFFF;border:1px solid rgba(11,29,58,0.12);padding:14px 18px;transition:border-color .3s ease,transform .3s ease,box-shadow .3s ease" style-hover="border-color:#0B1D3A;transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,29,58,0.08)">
+                <span style="flex:none;width:38px;height:38px;background:#0B1D3A;color:#E5E4E2;display:inline-flex;align-items:center;justify-content:center">{{ s.icon }}</span>
+                <span style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                  <span style="font-size:10.5px;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;color:rgba(11,29,58,0.5)">{{ s.name }}</span>
+                  <span style="font-size:14px;font-weight:600;color:#0B1D3A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ s.handle }}</span>
+                </span>
+              </a>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="background:#0B1D3A;padding:36px 32px;display:flex;flex-direction:column;gap:16px">
+          <p style="margin:0;font-size:12px;letter-spacing:3px;font-weight:700;text-transform:uppercase;color:rgba(229,228,226,0.55)">{{ t.trackLabel }}</p>
+          <h3 style="margin:0;font-size:21px;font-weight:600;color:#E5E4E2;letter-spacing:-0.3px">{{ t.trackTitle }}</h3>
+          <p style="margin:0;font-size:14.5px;line-height:1.75;color:rgba(229,228,226,0.75);text-wrap:pretty">{{ t.trackText }}</p>
+          <a href="{{ waTrackLink }}" target="_blank" rel="noopener" style="margin-top:8px;display:inline-flex;justify-content:center;align-items:center;background:#E5E4E2;color:#0B1D3A;font-size:13px;font-weight:600;letter-spacing:1px;padding:15px 26px;transition:background .35s ease,transform .35s ease" style-hover="background:#FFFFFF;color:#0B1D3A;transform:translateY(-2px)">{{ t.trackCta }}</a>
+        </div>
+      </div>
+
+      <!-- Kolom kanan: kalkulator penawaran -->
+      <div id="kalkulator" style="background:#FFFFFF;border:1px solid rgba(11,29,58,0.12);padding:clamp(28px,4vw,52px);scroll-margin-top:96px">
+        <p style="margin:0 0 8px;font-size:12px;letter-spacing:3px;font-weight:700;text-transform:uppercase;color:#36454F">{{ t.calcLabel }}</p>
+        <h3 style="margin:0 0 10px;font-size:24px;font-weight:700;letter-spacing:-0.4px">{{ t.calcTitle }}</h3>
+        <p style="margin:0 0 34px;font-size:14.5px;line-height:1.7;color:#36454F;text-wrap:pretty">{{ t.calcText }}</p>
+
+        <div style="display:flex;flex-direction:column;gap:22px">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <label for="fWeight" style="font-size:12px;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;color:#36454F">{{ t.fWeightLabel }}</label>
+            <div style="position:relative">
+              <input id="fWeight" type="number" min="1" value="{{ fWeight }}" onChange="{{ onWeight }}" placeholder="100" style="width:100%;box-sizing:border-box;padding:14px 52px 14px 16px;border:1px solid rgba(11,29,58,0.18);background:#FAFAFA;font-size:15px;color:#0B1D3A;outline:none;transition:border-color .3s ease" style-focus="border-color:#0B1D3A">
+              <span style="position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:700;color:#36454F">KG</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <label for="fOrigin" style="font-size:12px;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;color:#36454F">{{ t.fOriginLabel }}</label>
+              <input id="fOrigin" type="text" value="{{ fOrigin }}" onChange="{{ onOrigin }}" placeholder="{{ t.fOriginPh }}" style="width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid rgba(11,29,58,0.18);background:#FAFAFA;font-size:15px;color:#0B1D3A;outline:none;transition:border-color .3s ease" style-focus="border-color:#0B1D3A">
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <label for="fDest" style="font-size:12px;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;color:#36454F">{{ t.fDestLabel }}</label>
+              <input id="fDest" type="text" value="{{ fDest }}" onChange="{{ onDest }}" placeholder="{{ t.fDestPh }}" style="width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid rgba(11,29,58,0.18);background:#FAFAFA;font-size:15px;color:#0B1D3A;outline:none;transition:border-color .3s ease" style-focus="border-color:#0B1D3A">
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <label for="fMode" style="font-size:12px;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;color:#36454F">{{ t.fModeLabel }}</label>
+              <select id="fMode" value="{{ fMode }}" onChange="{{ onMode }}" style="width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid rgba(11,29,58,0.18);background:#FAFAFA;font-size:15px;color:#0B1D3A;outline:none;cursor:pointer">
+                <sc-for list="{{ modeOptions }}" as="o" hint-placeholder-count="3">
+                  <option value="{{ o }}">{{ o }}</option>
+                </sc-for>
+              </select>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <label for="fIns" style="font-size:12px;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;color:#36454F">{{ t.fInsLabel }}</label>
+              <select id="fIns" value="{{ fIns }}" onChange="{{ onIns }}" style="width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid rgba(11,29,58,0.18);background:#FAFAFA;font-size:15px;color:#0B1D3A;outline:none;cursor:pointer">
+                <sc-for list="{{ insOptions }}" as="o" hint-placeholder-count="2">
+                  <option value="{{ o }}">{{ o }}</option>
+                </sc-for>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <label for="fCompany" style="font-size:12px;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;color:#36454F">{{ t.fCompanyLabel }}</label>
+            <input id="fCompany" type="text" value="{{ fCompany }}" onChange="{{ onCompany }}" placeholder="{{ t.fCompanyPh }}" style="width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid rgba(11,29,58,0.18);background:#FAFAFA;font-size:15px;color:#0B1D3A;outline:none;transition:border-color .3s ease" style-focus="border-color:#0B1D3A">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <label for="fNotes" style="font-size:12px;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;color:#36454F">{{ t.fNotesLabel }}</label>
+            <textarea id="fNotes" rows="3" value="{{ fNotes }}" onChange="{{ onNotes }}" placeholder="{{ t.fNotesPh }}" style="width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid rgba(11,29,58,0.18);background:#FAFAFA;font-size:15px;color:#0B1D3A;outline:none;resize:vertical;transition:border-color .3s ease" style-focus="border-color:#0B1D3A"></textarea>
+          </div>
+          <sc-if value="{{ formError }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;font-size:13.5px;line-height:1.6;color:#8B2E2E;background:rgba(139,46,46,0.06);border:1px solid rgba(139,46,46,0.25);padding:12px 16px">{{ formError }}</p>
+          </sc-if>
+          <button onClick="{{ submitQuote }}" style="width:100%;display:inline-flex;justify-content:center;align-items:center;background:#0B1D3A;color:#FFFFFF;border:none;font-size:14px;font-weight:600;letter-spacing:1px;padding:18px 32px;cursor:pointer;text-transform:uppercase;transition:background .35s ease,transform .35s ease,box-shadow .35s ease" style-hover="background:#36454F;transform:translateY(-2px);box-shadow:0 14px 30px rgba(11,29,58,0.18)">{{ t.calcCta }}</button>
+          <p style="margin:0;font-size:12.5px;line-height:1.6;color:rgba(54,69,79,0.7);text-align:center">{{ t.calcHint }}</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer data-screen-label="Footer" style="background:#0B1D3A;padding:76px 28px 40px">
+  <div style="max-width:1240px;margin:0 auto">
+    <div id="footerGrid" style="display:grid;grid-template-columns:1.618fr 1fr;gap:64px;padding-bottom:52px;border-bottom:1px solid rgba(229,228,226,0.15)">
+      <div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px">
+          <span style="display:block;width:46px;height:46px;flex:none">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="logo-footer" shape="rect" placeholder="Logo" hint-size="46px,46px"></x-import>
+          </span>
+          <span style="display:flex;align-items:baseline;gap:8px;white-space:nowrap">
+            <span style="font-size:16px;font-weight:700;letter-spacing:3px;color:#E5E4E2">HANASTA</span>
+            <span style="font-size:16px;font-weight:300;letter-spacing:3px;color:rgba(229,228,226,0.6)">LOGISTICS</span>
+          </span>
+        </div>
+        <p style="margin:0 0 26px;font-size:14.5px;line-height:1.75;color:rgba(229,228,226,0.6);max-width:380px;text-wrap:pretty">{{ t.footerTagline }}</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <sc-for list="{{ socials }}" as="s" hint-placeholder-count="7">
+            <a href="{{ s.href }}" target="_blank" rel="noopener" aria-label="{{ s.name }}" title="{{ s.name }}" style="width:40px;height:40px;border:1px solid rgba(229,228,226,0.25);color:#E5E4E2;display:inline-flex;align-items:center;justify-content:center;transition:background .3s ease,border-color .3s ease,transform .3s ease" style-hover="background:rgba(229,228,226,0.12);border-color:#E5E4E2;color:#FFFFFF;transform:translateY(-2px)">{{ s.iconLight }}</a>
+          </sc-for>
+        </div>
+      </div>
+      <div>
+        <p style="margin:0 0 20px;font-size:11.5px;letter-spacing:3px;font-weight:700;text-transform:uppercase;color:rgba(229,228,226,0.5)">{{ t.footerNavLabel }}</p>
+        <nav style="display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;margin-bottom:36px">
+          <a href="#beranda" style="font-size:14px;color:#E5E4E2" style-hover="color:#FFFFFF">{{ t.navHome }}</a>
+          <a href="#tentang" style="font-size:14px;color:#E5E4E2" style-hover="color:#FFFFFF">{{ t.navAbout }}</a>
+          <a href="#artikel" style="font-size:14px;color:#E5E4E2" style-hover="color:#FFFFFF">{{ t.navArticles }}</a>
+          <a href="#kemitraan" style="font-size:14px;color:#E5E4E2" style-hover="color:#FFFFFF">{{ t.navPartner }}</a>
+          <a href="#faq" style="font-size:14px;color:#E5E4E2" style-hover="color:#FFFFFF">FAQ</a>
+          <a href="#kontak" style="font-size:14px;color:#E5E4E2" style-hover="color:#FFFFFF">{{ t.navContact }}</a>
+        </nav>
+        <div style="display:flex;align-items:center;gap:10px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(229,228,226,0.6)" stroke-width="1.5" style="flex:none"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+          <span style="font-size:13.5px;color:rgba(229,228,226,0.6)">Rawamangun, Jakarta Timur, Indonesia</span>
+        </div>
+      </div>
+    </div>
+    <p style="margin:30px 0 0;font-size:13px;color:rgba(229,228,226,0.45);letter-spacing:0.5px">{{ t.footerCopy }}</p>
+  </div>
+</footer>
+
+<!-- ============ ARTICLE MODAL ============ -->
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:100;background:rgba(11,29,58,0.55);display:flex;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(4px)">
+    <article onClick="{{ stop }}" style="background:#FFFFFF;max-width:760px;width:100%;max-height:88vh;overflow-y:auto;position:relative;animation:fadeUp .4s ease both">
+      <div role="img" aria-label="{{ current.title }}" style="{{ current.imgStyle }}"></div>
+      <button onClick="{{ closeModal }}" aria-label="Tutup" style="position:absolute;top:20px;right:20px;width:44px;height:44px;background:rgba(255,255,255,0.92);border:1px solid rgba(11,29,58,0.15);color:#0B1D3A;font-size:16px;cursor:pointer;transition:background .3s ease,color .3s ease" style-hover="background:#0B1D3A;color:#E5E4E2">✕</button>
+      <div style="padding:clamp(28px,5vw,56px)">
+        <p style="margin:0 0 14px;font-size:11.5px;letter-spacing:3px;font-weight:700;text-transform:uppercase;color:#36454F">{{ current.tag }}</p>
+        <h2 style="margin:0 0 26px;font-size:clamp(24px,3vw,34px);line-height:1.2;font-weight:700;letter-spacing:-0.5px;text-wrap:balance">{{ current.title }}</h2>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <sc-for list="{{ currentParas }}" as="p" hint-placeholder-count="4">
+            <p style="margin:0;font-size:15.5px;line-height:1.85;color:#36454F;text-wrap:pretty">{{ p }}</p>
+          </sc-for>
+        </div>
+        <a href="{{ waArticleLink }}" target="_blank" rel="noopener" style="margin-top:36px;display:inline-flex;align-items:center;background:#0B1D3A;color:#FFFFFF;font-size:13px;font-weight:600;letter-spacing:1px;padding:15px 30px;transition:background .35s ease" style-hover="background:#36454F;color:#FFFFFF">{{ t.heroCta }}</a>
+      </div>
+    </article>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;defaultLang&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;id&quot;, &quot;en&quot;], &quot;default&quot;: &quot;id&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Pengaturan&quot;},
+  &quot;whatsappNumber&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;6282297006099&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Pengaturan&quot;},
+  &quot;trackingNumber&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;6285770079981&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Pengaturan&quot;}
+}">
+class Component extends DCLogic {
+  state = {
+    lang: null, menuOpen: false, openArticle: null, slide: 0, openFaq: 0,
+    fWeight: '', fOrigin: '', fDest: '', fModeIdx: 0, fInsIdx: 0, fCompany: '', fNotes: '', formError: ''
+  };
+
+  componentDidMount() {
+    this.startTimer();
+  }
+  componentWillUnmount() {
+    if (this.timer) clearInterval(this.timer);
+  }
+  startTimer() {
+    if (this.timer) clearInterval(this.timer);
+    this.timer = setInterval(() => {
+      this.setState((s) => ({ slide: (s.slide + 1) % 4 }));
+    }, 5500);
+  }
+
+  icon(kind) {
+    const s = { fill: 'none', stroke: '#0B1D3A', strokeWidth: 1.3 };
+    const el = React.createElement;
+    if (kind === 'sea') return el('svg', { width: 44, height: 44, viewBox: '0 0 44 44', ...s },
+      el('rect', { x: 6, y: 14, width: 24, height: 24 }),
+      el('rect', { x: 14, y: 6, width: 24, height: 24 }));
+    if (kind === 'air') return el('svg', { width: 44, height: 44, viewBox: '0 0 44 44', ...s },
+      el('polygon', { points: '22,5 39,39 5,39' }),
+      el('line', { x1: 22, y1: 5, x2: 22, y2: 39 }));
+    if (kind === 'globe') return el('svg', { width: 44, height: 44, viewBox: '0 0 44 44', ...s },
+      el('circle', { cx: 22, cy: 22, r: 16 }),
+      el('ellipse', { cx: 22, cy: 22, rx: 7, ry: 16 }),
+      el('line', { x1: 6, y1: 22, x2: 38, y2: 22 }));
+    return el('svg', { width: 44, height: 44, viewBox: '0 0 44 44', ...s },
+      el('rect', { x: 11, y: 11, width: 22, height: 22, transform: 'rotate(45 22 22)' }),
+      el('circle', { cx: 22, cy: 22, r: 4 }));
+  }
+
+  socialIcon(kind, color) {
+    const el = React.createElement;
+    const p = { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: color, strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' };
+    if (kind === 'wa') return el('svg', p,
+      el('path', { d: 'M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z' }),
+      el('path', { d: 'M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2 1' }));
+    if (kind === 'mail') return el('svg', p,
+      el('rect', { x: 3, y: 5, width: 18, height: 14 }),
+      el('path', { d: 'M3 7l9 6 9-6' }));
+    if (kind === 'ig') return el('svg', p,
+      el('rect', { x: 3.5, y: 3.5, width: 17, height: 17, rx: 4.5 }),
+      el('circle', { cx: 12, cy: 12, r: 4 }),
+      el('circle', { cx: 17.2, cy: 6.8, r: 0.6, fill: color }));
+    if (kind === 'x') return el('svg', p,
+      el('path', { d: 'M4 4l16 16M20 4L4 20' }));
+    if (kind === 'threads') return el('svg', p,
+      el('path', { d: 'M12 21c-4.5 0-7.5-3-7.5-9S7.5 3 12 3s7.5 3 7.5 8.2c0 3.3-1.8 5-4 5-1.8 0-3-1.2-3-3.2V8.5' }),
+      el('path', { d: 'M15.5 11.5c-.8-.9-2-1.4-3.3-1.4-2 0-3.5 1.1-3.5 2.8s1.4 2.7 3.2 2.7' }));
+    if (kind === 'fb') return el('svg', p,
+      el('path', { d: 'M15 4h-2.5A3.5 3.5 0 0 0 9 7.5V10H6.5v3H9v8h3.2v-8h2.6l.5-3h-3.1V7.8c0-.5.3-.8.8-.8H15z' }));
+    return el('svg', p,
+      el('path', { d: 'M14 4v10.5a3.8 3.8 0 1 1-3.2-3.75' }),
+      el('path', { d: 'M14 4c.4 2.6 2 4.3 4.5 4.6' }));
+  }
+
+  strings() {
+    return {
+      id: {
+        navHome: 'Beranda', navAbout: 'Tentang Kami', navArticles: 'Artikel', navPartner: 'Kemitraan', navContact: 'Hubungi Kami',
+        headerCta: 'Konsultasi Penawaran Kargo',
+        heroEyebrow: 'Hanasta Logistics',
+        heroTitle: 'Solusi Logistik Skala Besar, Tanpa Batas.',
+        heroSub: 'Kami membantu bisnis Anda tumbuh melalui pengiriman kargo besar ke seluruh Indonesia dan mancanegara. Harga bersaing, jaringan luas, dan tim yang melayani Anda secara personal di setiap tahap pengiriman.',
+        heroCta: 'Konsultasikan Pengiriman', heroCta2: 'Lihat Layanan Kami',
+        heroSlides: [
+          'Kapal kargo peti kemas melintasi lautan',
+          'Pesawat kargo bersiap mengangkut muatan udara',
+          'Truk kontainer melaju di jalur darat',
+          'Terminal peti kemas dengan penataan presisi'
+        ],
+        svcEyebrow: 'Layanan Logistik Premium',
+        svcTitle: 'Satu Mitra untuk Semua Jalur Pengiriman',
+        svcSub: 'Keunggulan operasional berstandar tinggi. Kami melayani kargo mulai 10kg untuk jalur udara serta 100kg untuk jalur darat dan laut.',
+        services: [
+          { icon: 'sea', title: 'Kargo Darat dan Laut', tag: 'Muatan mulai 100kg', chips: ['LAND', 'SEA'], desc: 'Armada darat dan jalur laut kami menjangkau Sabang sampai Merauke, termasuk pulau terluar. Muatan besar Anda tiba dengan aman dan tepat waktu.' },
+          { icon: 'air', title: 'Kargo Udara', tag: 'Muatan mulai 10kg', chips: ['AIR'], desc: 'Jaringan kargo udara kami menjadi pilihan tepat saat waktu adalah prioritas. Barang Anda terbang lebih cepat ke berbagai kota tujuan.' },
+          { icon: 'globe', title: 'Jangkauan Global', tag: 'Asia, Eropa, dan sekitarnya', chips: ['ASIA', 'EROPA'], desc: 'Kami melayani pengiriman internasional untuk kebutuhan ekspor Anda. Proses kami dampingi dari dokumen hingga barang tiba di tujuan.' },
+          { icon: 'trust', title: 'Layanan Eksklusif', tag: 'Pelacakan personal', chips: ['24/7', 'PERSONAL'], desc: 'Tim kami memantau kargo Anda secara langsung dan personal. Anda mendapat kepastian keamanan serta fleksibilitas harga di setiap pengiriman.' }
+        ],
+        statLegal: 'Kepatuhan Hukum',
+        statIns: 'Asuransi Terjamin',
+        aboutEyebrow: 'Tentang Kami',
+        aboutTitle: 'Membangun Jembatan bagi Pertumbuhan Bisnis Anda',
+        aboutIntro: 'Di Hanasta Logistics, kami tidak sekadar memindahkan barang. Kami membangun jembatan bagi pertumbuhan bisnis Anda melalui solusi logistik terpadu yang aman, cepat, dan terjangkau untuk muatan besar.',
+        aboutImgAlt: 'Rak gudang logistik modern yang tertata rapi',
+        whyImgAlt: 'Tim logistik profesional berdiskusi dengan mitra bisnis',
+        visiLabel: 'Visi',
+        visiText: 'Menjadi mitra logistik terdepan dan terpercaya dengan menghadirkan solusi pengiriman terpadu yang menjunjung tinggi kualitas dan integritas.',
+        misiLabel: 'Misi',
+        misi: [
+          'Memberikan layanan pengiriman yang cepat, aman, dan dapat diandalkan.',
+          'Mengembangkan jaringan distribusi seluas mungkin.',
+          'Mengedepankan kepuasan dan hubungan harmonis dengan pelanggan.'
+        ],
+        whyLabel: 'Mengapa Kami',
+        whyTitle: 'Harmoni dan Kepercayaan',
+        whyText: 'Bagi kami, pelanggan adalah rekan jangka panjang. Kami menawarkan fleksibilitas harga dan operasional, didukung agen yang tersebar luas serta proses yang cepat, aman, dan efisien.',
+        artEyebrow: 'Wawasan Logistik',
+        artTitle: 'Artikel Terbaru dari Tim Kami',
+        readMore: 'Baca Selengkapnya',
+        partnerEyebrow: 'Kemitraan',
+        partnerTitle: 'Tumbuh Bersama Hanalog.id',
+        partnerText: 'Kami membuka peluang kerjasama B2B jangka panjang bagi distributor, pabrik, maupun agen. Mari ciptakan ekosistem logistik yang saling menguntungkan dengan harga yang kompetitif.',
+        partnerPoints: [
+          'Skema tarif khusus untuk mitra B2B',
+          'Kapasitas armada darat, laut, dan udara',
+          'Manajer akun khusus untuk perusahaan Anda',
+          'Prioritas pelacakan dan penjadwalan'
+        ],
+        partnerCta: 'Gabung Menjadi Mitra',
+        partnerCardLabel: 'Program Kemitraan',
+        partnerCardText: 'Program kemitraan Hanalog.id dirancang untuk memudahkan operasional kargo besar dan meningkatkan daya saing logistik bisnis Anda dalam jangka panjang.',
+        stat1: 'Kapasitas minimum', stat2: 'Respons tim', stat3: 'Fokus layanan',
+        faqEyebrow: 'Pertanyaan Umum',
+        faqTitle: 'Hal yang Sering Ditanyakan Pelanggan',
+        faqs: [
+          { q: 'Berapa muatan minimum yang dilayani Hanasta Logistics?', a: 'Untuk jalur udara kami melayani muatan mulai 10kg, sedangkan jalur darat dan laut mulai 100kg. Jika muatan Anda masih di bawah angka tersebut, tim kami tetap terbuka untuk berdiskusi mencari solusi terbaik.' },
+          { q: 'Bagaimana cara melacak kiriman saya?', a: 'Kami tidak menggunakan mesin balasan otomatis. Tim pemantau kargo kami memberi kabar posisi muatan Anda secara langsung melalui WhatsApp, sehingga setiap pertanyaan dijawab oleh orang yang benar benar memahami kiriman Anda.' },
+          { q: 'Apakah Hanasta melayani pengiriman internasional?', a: 'Ya. Kami melayani pengiriman ke Asia, Eropa, dan sekitarnya. Tim kami juga mendampingi kelengkapan dokumen ekspor mulai dari invoice, packing list, hingga dokumen kepabeanan.' },
+          { q: 'Apakah barang saya bisa diasuransikan?', a: 'Tersedia opsi asuransi kargo untuk setiap pengiriman. Nilai premi menyesuaikan jenis dan nilai barang Anda, dan dapat Anda pilih langsung saat mengisi kalkulator penawaran.' },
+          { q: 'Bagaimana cara mendapatkan penawaran harga?', a: 'Cukup isi kalkulator penawaran di bagian Hubungi Kami, lalu tekan tombol konsultasi. Rangkuman kebutuhan Anda langsung terkirim ke WhatsApp tim kami dan penawaran biasanya kami balas di hari yang sama.' },
+          { q: 'Apakah tersedia layanan penjemputan barang?', a: 'Ya. Armada kami dapat menjemput muatan langsung dari gudang, pabrik, atau lokasi usaha Anda sesuai jadwal yang disepakati bersama.' }
+        ],
+        contactEyebrow: 'Hubungi Kami',
+        contactTitle: 'Tim Kami Siap Membantu Anda',
+        contactText: 'Butuh penawaran harga atau ingin melacak kargo Anda? Tim kami siap membantu Anda secara personal, kapan saja.',
+        channelsLabel: 'Saluran Kontak Panggilan',
+        trackLabel: 'Pelacakan',
+        trackTitle: 'Lacak Pengiriman Anda',
+        trackText: 'Sampaikan identitas muatan Anda kepada tim pemantau kami. Anda akan dilayani langsung oleh tenaga profesional, bukan mesin balasan otomatis.',
+        trackCta: 'Hubungi Tim Pemantau Cargo',
+        calcLabel: 'Estimasi Cepat',
+        calcTitle: 'Kalkulator Penawaran',
+        calcText: 'Isi kebutuhan pengiriman Anda di bawah ini. Setelah tombol ditekan, rangkumannya langsung terkirim ke WhatsApp tim kami.',
+        fWeightLabel: 'Estimasi Berat (Min. Udara 10kg, Darat/Laut 100kg)',
+        fOriginLabel: 'Kota Keberangkatan', fOriginPh: 'Contoh: Jakarta (Tanjung Priok)',
+        fDestLabel: 'Kota Tujuan', fDestPh: 'Contoh: Surabaya, Maluku, Hamburg',
+        fModeLabel: 'Model Transportasi',
+        modeOptions: ['Darat (Trucking)', 'Laut (Sea Freight)', 'Udara (Air Freight)'],
+        fInsLabel: 'Penggunaan Asuransi',
+        insOptions: ['Dengan Asuransi', 'Tanpa Asuransi'],
+        fCompanyLabel: 'Nama Perusahaan', fCompanyPh: 'Contoh: PT Swadaya Abdi Negara',
+        fNotesLabel: 'Catatan Tambahan', fNotesPh: 'Contoh: Estimasi harga dan estimasi sampai berapa hari?',
+        calcCta: 'Konsultasi Penawaran Kargo',
+        calcHint: 'Data Anda hanya dikirim melalui WhatsApp dan tidak disimpan di website ini.',
+        errWeight: 'Berat minimum untuk jalur ini belum terpenuhi. Udara mulai 10kg, darat dan laut mulai 100kg.',
+        errRoute: 'Mohon isi kota keberangkatan dan kota tujuan terlebih dahulu.',
+        waHead: 'Halo Hanasta Logistics (Hanalog.id), Saya ingin mengajukan konsultasi kargo B2B:',
+        waTrack: 'Halo Hanasta Logistics (Hanalog.id), saya ingin melacak kargo aktif saya. Berikut detailnya:',
+        waGeneral: 'Halo Hanasta Logistics, saya ingin konsultasi pengiriman kargo.',
+        waPartner: 'Halo Hanasta Logistics, saya tertarik untuk bergabung menjadi mitra.',
+        waArticle: 'Halo Hanasta Logistics, saya membaca artikel',
+        footerTagline: 'Solusi logistik terpadu untuk muatan besar, dari Indonesia untuk dunia.',
+        footerNavLabel: 'Navigasi',
+        footerCopy: '© 2026 Hanasta Logistics. Seluruh hak cipta dilindungi.'
+      },
+      en: {
+        navHome: 'Home', navAbout: 'About Us', navArticles: 'Articles', navPartner: 'Partnership', navContact: 'Contact Us',
+        headerCta: 'Request a Cargo Quote',
+        heroEyebrow: 'Hanasta Logistics',
+        heroTitle: 'Large-Scale Logistics Solutions, Without Borders.',
+        heroSub: 'We help your business grow through large cargo shipments across Indonesia and beyond. Competitive rates, a wide network, and a team that serves you personally at every step.',
+        heroCta: 'Consult Your Shipment', heroCta2: 'Explore Our Services',
+        heroSlides: [
+          'Container cargo ship crossing the ocean',
+          'Cargo aircraft preparing for an air freight load',
+          'Container truck on a land freight route',
+          'Container terminal arranged with precision'
+        ],
+        svcEyebrow: 'Premium Logistics Services',
+        svcTitle: 'One Partner for Every Shipping Route',
+        svcSub: 'High standard operational excellence. We serve cargo from 10kg by air and from 100kg by land and sea.',
+        services: [
+          { icon: 'sea', title: 'Land and Sea Cargo', tag: 'Loads from 100kg', chips: ['LAND', 'SEA'], desc: 'Our land fleet and sea routes reach every corner of Indonesia, including the outermost islands. Your heavy cargo arrives safely and on time.' },
+          { icon: 'air', title: 'Air Cargo', tag: 'Loads from 10kg', chips: ['AIR'], desc: 'Our air cargo network is the right choice when time is your priority. Your goods fly faster to major destination cities.' },
+          { icon: 'globe', title: 'Global Reach', tag: 'Asia, Europe, and beyond', chips: ['ASIA', 'EUROPE'], desc: 'We handle international shipping for your export needs, guiding the process from documents until your goods arrive.' },
+          { icon: 'trust', title: 'Exclusive Service', tag: 'Personal tracking', chips: ['24/7', 'PERSONAL'], desc: 'Our team monitors your cargo directly and personally. You get guaranteed security and pricing flexibility on every shipment.' }
+        ],
+        statLegal: 'Legal Compliance',
+        statIns: 'Cargo Assurance',
+        aboutEyebrow: 'About Us',
+        aboutTitle: 'Building Bridges for Your Business Growth',
+        aboutIntro: 'At Hanasta Logistics, we do more than move goods. We build bridges for your business growth through integrated logistics solutions that are safe, fast, and affordable for large cargo.',
+        aboutImgAlt: 'Modern, neatly organized logistics warehouse racks',
+        whyImgAlt: 'Professional logistics team in discussion with business partners',
+        visiLabel: 'Vision',
+        visiText: 'To become the leading and most trusted logistics partner by delivering integrated shipping solutions that uphold quality and integrity.',
+        misiLabel: 'Mission',
+        misi: [
+          'Deliver shipping services that are fast, safe, and reliable.',
+          'Expand our distribution network as widely as possible.',
+          'Prioritize customer satisfaction and harmonious relationships.'
+        ],
+        whyLabel: 'Why Us',
+        whyTitle: 'Harmony and Trust',
+        whyText: 'To us, every customer is a long-term partner. We offer pricing and operational flexibility, supported by widespread agents and a process that is fast, safe, and efficient.',
+        artEyebrow: 'Logistics Insights',
+        artTitle: 'Latest Articles from Our Team',
+        readMore: 'Read More',
+        partnerEyebrow: 'Partnership',
+        partnerTitle: 'Grow with Hanalog.id',
+        partnerText: 'We open long-term B2B partnership opportunities for distributors, factories, and agents. Let us build a mutually beneficial logistics ecosystem with competitive pricing.',
+        partnerPoints: [
+          'Special rate schemes for B2B partners',
+          'Land, sea, and air fleet capacity',
+          'A dedicated account manager for your company',
+          'Priority tracking and scheduling'
+        ],
+        partnerCta: 'Become a Partner',
+        partnerCardLabel: 'Partnership Program',
+        partnerCardText: 'The Hanalog.id partnership program is designed to simplify large cargo operations and strengthen the logistics competitiveness of your business for the long run.',
+        stat1: 'Minimum capacity', stat2: 'Team response', stat3: 'Service focus',
+        faqEyebrow: 'Common Questions',
+        faqTitle: 'Frequently Asked Questions',
+        faqs: [
+          { q: 'What is the minimum load Hanasta Logistics serves?', a: 'We serve air cargo from 10kg, while land and sea routes start from 100kg. If your load is below those figures, our team is still open to discuss the best solution.' },
+          { q: 'How do I track my shipment?', a: 'We do not use automated reply machines. Our cargo monitoring team updates your load position directly via WhatsApp, so every question is answered by someone who truly understands your shipment.' },
+          { q: 'Does Hanasta serve international shipping?', a: 'Yes. We ship to Asia, Europe, and beyond. Our team also assists with export documents from invoices and packing lists to customs paperwork.' },
+          { q: 'Can my goods be insured?', a: 'Cargo insurance is available for every shipment. The premium adjusts to the type and value of your goods, and you can select it directly in the quote calculator.' },
+          { q: 'How do I get a price quote?', a: 'Simply fill in the quote calculator in the Contact section and press the consultation button. A summary of your needs is sent straight to our WhatsApp and we usually reply the same day.' },
+          { q: 'Is pickup service available?', a: 'Yes. Our fleet can pick up cargo directly from your warehouse, factory, or business location on a mutually agreed schedule.' }
+        ],
+        contactEyebrow: 'Contact Us',
+        contactTitle: 'Our Team Is Ready to Help',
+        contactText: 'Need a price quote or want to track your cargo? Our team is ready to assist you personally, anytime.',
+        channelsLabel: 'Direct Contact Channels',
+        trackLabel: 'Tracking',
+        trackTitle: 'Track Your Shipment',
+        trackText: 'Share your cargo details with our monitoring team. You will be served directly by professionals, not an automated reply machine.',
+        trackCta: 'Contact the Cargo Monitoring Team',
+        calcLabel: 'Quick Estimate',
+        calcTitle: 'Quote Calculator',
+        calcText: 'Fill in your shipping needs below. Once you press the button, the summary is sent straight to our WhatsApp team.',
+        fWeightLabel: 'Estimated Weight (Min. Air 10kg, Land/Sea 100kg)',
+        fOriginLabel: 'Origin City', fOriginPh: 'e.g. Jakarta (Tanjung Priok)',
+        fDestLabel: 'Destination City', fDestPh: 'e.g. Surabaya, Maluku, Hamburg',
+        fModeLabel: 'Transport Mode',
+        modeOptions: ['Land (Trucking)', 'Sea (Sea Freight)', 'Air (Air Freight)'],
+        fInsLabel: 'Insurance',
+        insOptions: ['With Insurance', 'Without Insurance'],
+        fCompanyLabel: 'Company Name', fCompanyPh: 'e.g. PT Swadaya Abdi Negara',
+        fNotesLabel: 'Additional Notes', fNotesPh: 'e.g. Price estimate and how many days to arrive?',
+        calcCta: 'Request a Cargo Quote',
+        calcHint: 'Your data is only sent via WhatsApp and is not stored on this website.',
+        errWeight: 'The minimum weight for this route is not met. Air starts from 10kg, land and sea from 100kg.',
+        errRoute: 'Please fill in the origin and destination cities first.',
+        waHead: 'Hello Hanasta Logistics (Hanalog.id), I would like to request a B2B cargo consultation:',
+        waTrack: 'Hello Hanasta Logistics (Hanalog.id), I would like to track my active cargo. Here are the details:',
+        waGeneral: 'Hello Hanasta Logistics, I would like to consult about a cargo shipment.',
+        waPartner: 'Hello Hanasta Logistics, I am interested in becoming a partner.',
+        waArticle: 'Hello Hanasta Logistics, I just read the article',
+        footerTagline: 'Integrated logistics solutions for large cargo, from Indonesia to the world.',
+        footerNavLabel: 'Navigation',
+        footerCopy: '© 2026 Hanasta Logistics. All rights reserved.'
+      }
+    };
+  }
+
+  articlesData(lang) {
+    const imgs = [
+      'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=80'
+    ];
+    const id = [
+      { tag: 'Logistik B2B', title: 'Panduan Efisien Kirim Kargo B2B di Atas 100kg', excerpt: 'Tips memangkas biaya operasional perusahaan Anda untuk pengiriman antar pulau.', paras: [
+        'Biaya logistik sering menjadi salah satu pos pengeluaran terbesar bagi perusahaan yang rutin mengirim barang antar pulau. Kabar baiknya, biaya tersebut bisa ditekan cukup jauh dengan perencanaan yang tepat sejak awal.',
+        'Langkah pertama adalah mengenali karakter muatan Anda. Muatan di atas 100kg umumnya mendapat tarif per kilogram yang jauh lebih hemat dibanding pengiriman ritel. Semakin besar dan semakin rutin volume Anda, semakin kuat pula posisi tawar Anda terhadap penyedia jasa.',
+        'Langkah kedua adalah memilih skema layanan yang sesuai. Untuk volume yang belum memenuhi satu armada penuh, skema muatan gabungan bisa menekan biaya. Sebaliknya, jika volume Anda besar dan berjadwal tetap, kontrak jangka panjang biasanya memberi tarif paling stabil.',
+        'Langkah ketiga adalah merencanakan waktu kirim lebih awal. Pengiriman yang mendesak hampir selalu lebih mahal. Dengan menjadwalkan pengiriman jauh sebelum tenggat, Anda bebas memilih jalur paling hemat tanpa mengorbankan kepastian waktu tiba.',
+        'Tim Hanasta Logistics selalu membuka ruang diskusi soal rute, jadwal, dan harga. Dengan data yang jelas di atas meja, keputusan logistik perusahaan Anda menjadi jauh lebih mudah.'
+      ]},
+      { tag: 'Logistik Domestik', title: 'Strategi Distribusi ke Pulau Terluar', excerpt: 'Bagaimana Hanalog.id memastikan rute aman hingga ke pelosok negeri.', paras: [
+        'Indonesia memiliki ribuan pulau dan tidak semuanya terhubung dengan jalur logistik reguler. Distribusi ke pulau terluar menuntut perencanaan rute yang cermat, pemahaman kondisi lapangan, serta jaringan agen lokal yang kuat.',
+        'Kami memulai dari pemetaan jalur pelayaran secara menyeluruh. Setiap rute dianalisis berdasarkan jadwal kapal, kondisi pelabuhan, dan pilihan titik transit dari pangkalan besar terdekat.',
+        'Kemitraan dengan agen dan pelabuhan lokal menjadi kunci berikutnya. Merekalah yang paling memahami kondisi bongkar muat di daerah, sehingga muatan dapat berpindah moda dengan cepat tanpa antrean panjang.',
+        'Faktor cuaca juga kami kaji setiap hari sebelum armada diberangkatkan. Dengan begitu, risiko keterlambatan dapat diantisipasi sejak dini dan pelanggan selalu mendapat kabar yang akurat.',
+        'Hasilnya, barang Anda tiba di tujuan dalam kondisi baik, bahkan di wilayah yang jarang terjangkau layanan logistik pada umumnya.'
+      ]},
+      { tag: 'Ekspor Global', title: 'Ekspor Skala Besar ke Asia dan Eropa', excerpt: 'Dokumen dan standar keamanan yang perlu Anda ketahui sebelum ekspor.', paras: [
+        'Ekspor dalam jumlah besar membuka peluang pasar yang luas, namun juga menuntut kesiapan administrasi. Invoice, packing list, dan dokumen kepabeanan wajib disiapkan dengan teliti sejak awal agar barang tidak tertahan di pelabuhan tujuan.',
+        'Setiap kawasan punya penekanan yang berbeda. Pasar Eropa sangat memperhatikan standar lingkungan dan keamanan kemasan, sementara pasar Asia umumnya berfokus pada sertifikat asal barang dan klasifikasi tarif produk.',
+        'Standar pengemasan internasional juga perlu diperhatikan. Muatan berat harus dikemas dengan palet dan pengaman yang sesuai agar lolos pemeriksaan serta tetap utuh selama perjalanan panjang.',
+        'Pilihlah mitra yang memahami regulasi negara tujuan. Kesalahan kecil pada dokumen dapat berujung biaya penahanan yang jauh lebih besar dari biaya pengiriman itu sendiri.',
+        'Tim Hanasta Logistics mendampingi proses ini dari awal hingga akhir. Anda cukup fokus pada bisnis, urusan dokumen dan kepatuhan kami yang menangani.'
+      ]},
+      { tag: 'Kargo Udara', title: 'Kargo Udara Mulai 10kg untuk Bisnis Anda', excerpt: 'Kapan jalur udara menjadi pilihan paling tepat bagi pengiriman Anda.', paras: [
+        'Tidak semua pengiriman membutuhkan kapasitas ratusan kilogram. Untuk barang bernilai tinggi atau berbatas waktu, jalur udara dengan muatan mulai 10kg adalah jawaban yang tepat.',
+        'Kargo udara unggul dalam kecepatan. Pengiriman antar kota besar dapat tiba pada hari yang sama atau keesokan harinya, sehingga rantai pasok Anda tetap berjalan lancar tanpa jeda panjang.',
+        'Jalur udara juga memberi keamanan ekstra. Proses penanganan di bandara lebih terkontrol dan jumlah titik perpindahan barang jauh lebih sedikit dibanding jalur darat maupun laut.',
+        'Strategi paling hemat adalah mengombinasikan kedua jalur. Gunakan udara untuk kebutuhan mendesak dan bernilai tinggi, lalu laut untuk muatan besar yang jadwalnya lebih longgar.',
+        'Tim kami siap membantu menyusun kombinasi paling efisien bagi bisnis Anda, lengkap dengan estimasi biaya dan waktu tiba untuk setiap pilihan.'
+      ]},
+      { tag: 'Perbandingan Moda', title: 'Memilih Jalur Laut atau Darat untuk Muatan Berat', excerpt: 'Perbandingan biaya, waktu tempuh, dan keamanan dua jalur utama.', paras: [
+        'Jalur laut dan darat sama sama mampu membawa muatan besar mulai 100kg, namun keduanya memiliki karakter berbeda. Memahami perbedaan ini membantu Anda mengambil keputusan yang tepat.',
+        'Jalur darat unggul untuk pengiriman dalam satu pulau. Waktu tempuhnya fleksibel, titik jemput dan antar bisa langsung dari gudang ke gudang, dan jadwal keberangkatan mudah disesuaikan.',
+        'Jalur laut menawarkan biaya per kilogram paling hemat untuk pengiriman antar pulau dalam volume besar. Kapasitasnya nyaris tanpa batas, sangat cocok untuk bahan baku, mesin, dan barang produksi massal.',
+        'Dari sisi keamanan, keduanya sama sama dapat diandalkan selama pengemasan dilakukan dengan benar dan mitra logistik Anda memantau muatan di setiap titik transit.',
+        'Pertimbangkan nilai barang, tenggat waktu, dan tujuan akhir. Konsultasikan dengan tim kami agar rute yang dipilih benar benar sesuai kebutuhan Anda.'
+      ]},
+      { tag: 'Efisiensi Biaya', title: 'Konsolidasi Muatan agar Biaya Kirim Lebih Hemat', excerpt: 'Strategi menggabungkan muatan untuk menekan biaya per kilogram.', paras: [
+        'Konsolidasi adalah strategi menggabungkan beberapa muatan dalam satu pengiriman. Dengan cara ini, biaya angkut terbagi dan tarif per kilogram menjadi jauh lebih ringan bagi setiap pengirim.',
+        'Strategi ini cocok bagi bisnis yang volumenya belum memenuhi satu kontainer penuh. Muatan Anda tetap berangkat sesuai jadwal tanpa harus menunggu kapasitas terisi seluruhnya.',
+        'Kuncinya ada pada pencatatan yang rapi. Setiap muatan harus terdata jelas mulai dari pemilik, isi, berat, hingga tujuan akhirnya, sehingga proses pemisahan di titik tujuan berjalan cepat.',
+        'Konsolidasi juga menurunkan risiko kerusakan. Muatan yang dikemas dan disusun bersama secara profesional cenderung lebih stabil selama perjalanan dibanding pengiriman kecil yang terpisah pisah.',
+        'Hanasta Logistics mengatur konsolidasi dengan sistem pendataan yang tertib. Keamanan barang Anda tetap terjaga sampai tujuan, dengan biaya yang jauh lebih bersahabat.'
+      ]},
+      { tag: 'Layanan Personal', title: 'Peran Layanan Personal dalam Logistik Modern', excerpt: 'Mengapa komunikasi langsung dengan tim logistik menjadi nilai tambah.', paras: [
+        'Sistem otomatis memang cepat, namun ada hal yang tidak dapat digantikan, yaitu ketenangan saat berbicara langsung dengan orang yang memahami kargo Anda.',
+        'Karena itu kami memilih pendekatan personal. Setiap pelanggan terhubung langsung dengan tim kami melalui WhatsApp maupun email, mulai dari penawaran harga hingga kabar posisi kargo.',
+        'Pendekatan ini membuat kebutuhan khusus dapat ditangani dengan cepat. Perubahan jadwal, penambahan muatan, atau permintaan penanganan khusus cukup disampaikan dalam satu percakapan.',
+        'Komunikasi langsung juga berarti transparansi. Anda tahu persis di mana muatan berada, kapan tiba, dan apa yang terjadi bila ada kendala di lapangan.',
+        'Bagi kami, logistik adalah soal kepercayaan, dan kepercayaan tumbuh dari komunikasi yang baik. Itulah cara Hanasta Logistics melayani setiap pelanggan.'
+      ]}
+    ];
+    const en = [
+      { tag: 'B2B Logistics', title: 'An Efficient Guide to B2B Cargo Above 100kg', excerpt: 'Tips to cut your company operational costs for inter-island shipping.', paras: [
+        'Logistics is often one of the largest expenses for companies that regularly ship goods between islands. The good news is that these costs can be reduced significantly with the right planning.',
+        'Start by understanding your cargo profile. Loads above 100kg usually receive a far better per-kilogram rate than retail shipping, and the larger and more regular your volume, the stronger your bargaining position.',
+        'Next, choose the right service scheme. Consolidated loads reduce costs when your volume does not fill a full fleet, while long-term contracts give the most stable rates for large, scheduled volumes.',
+        'Plan your shipping dates early. Urgent shipments almost always cost more, while early scheduling lets you pick the most economical route without sacrificing arrival certainty.',
+        'The Hanasta Logistics team always opens a discussion on routes, schedules, and pricing, so your company can decide with clear data on the table.'
+      ]},
+      { tag: 'Domestic Logistics', title: 'Distribution Strategies for the Outermost Islands', excerpt: 'How Hanalog.id secures safe routes to the most remote regions.', paras: [
+        'Indonesia has thousands of islands and not all are connected to regular logistics lines. Distribution to the outermost islands demands careful route planning, field knowledge, and a strong local agent network.',
+        'We begin with thorough sea lane mapping. Every route is analyzed by vessel schedule, port conditions, and transit options from the nearest major hub.',
+        'Partnerships with local agents and ports are the next key. They understand loading conditions on the ground best, so cargo can switch modes quickly without long queues.',
+        'We also assess weather daily before dispatching fleets, so delay risks are anticipated early and customers always receive accurate updates.',
+        'The result: your goods arrive in good condition, even in areas rarely reached by common logistics services.'
+      ]},
+      { tag: 'Global Export', title: 'Large-Scale Exports to Asia and Europe', excerpt: 'Documents and safety standards you should know before exporting.', paras: [
+        'Exporting at scale opens wide market opportunities, but it also demands administrative readiness. Invoices, packing lists, and customs documents must be prepared carefully so goods are not held at the destination port.',
+        'Each region has its own emphasis. European markets focus heavily on environmental and packaging standards, while Asian markets generally revolve around certificates of origin and tariff classifications.',
+        'International packaging standards matter too. Heavy loads must be palletized and secured properly to pass inspection and stay intact through the long journey.',
+        'Choose a partner who understands destination regulations. A small documentation error can cost far more in detention fees than the shipment itself.',
+        'The Hanasta Logistics team guides this process from start to finish. You focus on your business while we handle documents and compliance.'
+      ]},
+      { tag: 'Air Cargo', title: 'Air Cargo from 10kg for Your Business', excerpt: 'When the air route becomes the smartest choice for your shipment.', paras: [
+        'Not every shipment needs hundreds of kilograms of capacity. For high-value or time-sensitive goods, air cargo starting from 10kg is the right answer.',
+        'Air cargo excels in speed. Shipments between major cities can arrive the same day or the next, keeping your supply chain running without long gaps.',
+        'The air route also adds security. Airport handling is tightly controlled and goods change hands far fewer times than on land or sea routes.',
+        'The most economical strategy combines both: air for urgent, high-value needs and sea for large loads on looser schedules.',
+        'Our team is ready to design the most efficient mix for your business, complete with cost and arrival estimates for every option.'
+      ]},
+      { tag: 'Mode Comparison', title: 'Choosing Sea or Land Routes for Heavy Cargo', excerpt: 'Comparing cost, transit time, and security across the two main routes.', paras: [
+        'Both sea and land routes can carry large loads from 100kg, yet each has a different character. Understanding the difference helps you make the right call.',
+        'Land routes excel for shipments within one island. Transit times are flexible, pickup and delivery run warehouse to warehouse, and departure schedules adjust easily.',
+        'Sea routes offer the lowest per-kilogram cost for high-volume inter-island shipping, with near-unlimited capacity suited to raw materials, machinery, and mass-produced goods.',
+        'On security, both are equally dependable as long as packaging is done properly and your logistics partner monitors the cargo at every transit point.',
+        'Consider the value of your goods, your deadline, and the final destination, then consult our team so the chosen route truly fits your needs.'
+      ]},
+      { tag: 'Cost Efficiency', title: 'Cargo Consolidation for Lower Shipping Costs', excerpt: 'A strategy of combining loads to reduce the cost per kilogram.', paras: [
+        'Consolidation combines several loads into one shipment. Transport costs are shared, making the per-kilogram rate much lighter for every shipper.',
+        'The strategy suits businesses whose volume does not yet fill a full container. Your cargo still departs on schedule without waiting for full capacity.',
+        'Tidy records are the key. Every load must be clearly documented by owner, contents, weight, and final destination so separation at arrival runs fast.',
+        'Consolidation also lowers damage risk. Professionally packed and arranged loads tend to be more stable in transit than scattered small shipments.',
+        'Hanasta Logistics manages consolidation with disciplined record keeping, so your goods stay secure until arrival at a far friendlier cost.'
+      ]},
+      { tag: 'Personal Service', title: 'The Role of Personal Service in Modern Logistics', excerpt: 'Why direct communication with a logistics team adds real value.', paras: [
+        'Automated systems are fast, but one thing cannot be replaced: the peace of mind of speaking directly with someone who understands your cargo.',
+        'That is why we choose a personal approach. Every customer connects directly with our team via WhatsApp or email, from price quotes to cargo position updates.',
+        'This approach means special requests are handled quickly. Schedule changes, added loads, or special handling needs take just one conversation.',
+        'Direct communication also means transparency. You know exactly where your cargo is, when it arrives, and what happens if issues arise in the field.',
+        'To us, logistics is about trust, and trust grows from good communication. That is how Hanasta Logistics serves every customer.'
+      ]}
+    ];
+    return (lang === 'en' ? en : id).map((a, i) => ({ ...a, img: imgs[i] }));
+  }
+
+  renderVals() {
+    this.railRef = this.railRef || React.createRef();
+    const lang = this.state.lang || this.props.defaultLang || 'id';
+    const S = this.strings();
+    const t = S[lang] || S.id;
+    const wa = String(this.props.whatsappNumber || '6282297006099').replace(/\D/g, '');
+    const waCC = String(this.props.trackingNumber || '6285770079981').replace(/\D/g, '');
+    const waUrl = (num, msg) => 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+
+    // Language toggle button styles
+    const btnBase = 'border:none;cursor:pointer;font-size:11.5px;font-weight:700;letter-spacing:1px;padding:7px 12px;transition:all .3s ease;font-family:inherit;';
+    const active = btnBase + 'background:#0B1D3A;color:#E5E4E2;';
+    const idle = btnBase + 'background:transparent;color:#36454F;';
+
+    // Hero slideshow
+    const heroImgs = [
+      'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80'
+    ];
+    const slide = this.state.slide;
+    const heroSlides = heroImgs.map((src, i) => ({
+      alt: t.heroSlides[i],
+      style: 'position:absolute;inset:0;width:100%;height:100%;background-image:url("' + src + '");background-size:cover;background-position:center;filter:saturate(0.75) contrast(1.06);transition:opacity 1.2s ease;opacity:' + (i === slide ? 1 : 0) + ';'
+    }));
+    const heroDots = heroImgs.map((_, i) => ({
+      label: 'Gambar ' + (i + 1),
+      go: () => { this.setState({ slide: i }); this.startTimer(); },
+      trackStyle: 'flex:1;height:3px;background:rgba(11,29,58,0.15);border:none;padding:0;cursor:pointer;position:relative;overflow:hidden;display:block;',
+      fillStyle: i === slide
+        ? 'display:block;height:100%;background:#0B1D3A;animation:barFill 5.5s linear both;'
+        : (i < slide ? 'display:block;height:100%;width:100%;background:rgba(11,29,58,0.35);' : 'display:block;height:100%;width:0;')
+    }));
+
+    // Articles
+    const arts = this.articlesData(lang);
+    const imgStyleFor = (url, h) => 'display:block;width:100%;height:' + h + ';background-image:url("' + url + '");background-size:cover;background-position:center;filter:saturate(0.7) contrast(1.05);';
+    const articles = arts.map((a, i) => ({
+      title: a.title, excerpt: a.excerpt, tag: a.tag,
+      imgStyle: imgStyleFor(a.img, '180px'),
+      open: () => this.setState({ openArticle: i })
+    }));
+    const cur = this.state.openArticle;
+    const current = cur != null
+      ? { ...arts[cur], imgStyle: imgStyleFor(arts[cur].img, 'clamp(180px,30vw,280px)') }
+      : { title: '', tag: '', imgStyle: '' };
+
+    // FAQ
+    const faqs = t.faqs.map((f, i) => ({
+      q: f.q, a: f.a,
+      open: this.state.openFaq === i,
+      sign: this.state.openFaq === i ? '−' : '+',
+      toggle: () => this.setState((s) => ({ openFaq: s.openFaq === i ? null : i }))
+    }));
+
+    // Quote form
+    const st = this.state;
+    const modeOptions = t.modeOptions;
+    const insOptions = t.insOptions;
+    const setF = (key) => (e) => this.setState({ [key]: e.target.value, formError: '' });
+    const submitQuote = () => {
+      const mode = modeOptions[st.fModeIdx] || modeOptions[0];
+      const isAir = st.fModeIdx === 2;
+      const minW = isAir ? 10 : 100;
+      const w = parseFloat(st.fWeight);
+      if (!w || w < minW) { this.setState({ formError: t.errWeight }); return; }
+      if (!st.fOrigin.trim() || !st.fDest.trim()) { this.setState({ formError: t.errRoute }); return; }
+      const ins = insOptions[st.fInsIdx] || insOptions[0];
+      let msg = t.waHead +
+        '\n- Asal: ' + st.fOrigin.trim() +
+        '\n- Tujuan: ' + st.fDest.trim() +
+        '\n- Estimasi Berat: ' + w + ' kg' +
+        '\n- Mode Pengiriman: ' + mode +
+        '\n- Asuransi: ' + ins;
+      if (st.fCompany.trim()) msg += '\n- Perusahaan: ' + st.fCompany.trim();
+      if (st.fNotes.trim()) msg += '\n- Catatan: ' + st.fNotes.trim();
+      window.open(waUrl(wa, msg), '_blank', 'noopener,noreferrer');
+    };
+
+    // Socials
+    const socialDefs = [
+      { kind: 'wa', name: 'WhatsApp', handle: '+62 822 9700 6099', href: waUrl(wa, t.waGeneral) },
+      { kind: 'mail', name: 'Email', handle: 'hanastalogistics@gmail.com', href: 'mailto:hanastalogistics@gmail.com' },
+      { kind: 'ig', name: 'Instagram', handle: '@hanalog.id', href: 'https://instagram.com/hanalog.id' },
+      { kind: 'x', name: 'X', handle: '@hanalog.id', href: 'https://x.com/hanalog.id' },
+      { kind: 'threads', name: 'Threads', handle: '@hanalog.id', href: 'https://threads.net/@hanalog.id' },
+      { kind: 'fb', name: 'Facebook', handle: 'Hanasta Logistics', href: 'https://facebook.com/hanalog.id' },
+      { kind: 'tiktok', name: 'TikTok', handle: '@hanalog.id', href: 'https://tiktok.com/@hanalog.id' }
+    ];
+    const socials = socialDefs.map((d) => ({
+      ...d,
+      icon: this.socialIcon(d.kind, '#E5E4E2'),
+      iconLight: this.socialIcon(d.kind, '#E5E4E2')
+    }));
+
+    const scroll = (dir) => {
+      const el = this.railRef.current;
+      if (el) el.scrollBy({ left: dir * Math.min(el.clientWidth * 0.85, 840), behavior: 'smooth' });
+    };
+
+    return {
+      t,
+      services: t.services.map((s) => ({ ...s, icon: this.icon(s.icon) })),
+      misi: t.misi.map((m, i) => ({ num: String(i + 1).padStart(2, '0'), text: m })),
+      partnerPoints: t.partnerPoints,
+      heroSlides, heroDots,
+      articles,
+      modalOpen: cur != null,
+      current,
+      currentParas: cur != null ? arts[cur].paras : [],
+      waArticleLink: cur != null ? waUrl(wa, t.waArticle + ' "' + arts[cur].title + '". Saya ingin konsultasi pengiriman kargo.') : waUrl(wa, t.waGeneral),
+      closeModal: () => this.setState({ openArticle: null }),
+      stop: (e) => e.stopPropagation(),
+      faqs,
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      setLangId: () => this.setState({ lang: 'id' }),
+      setLangEn: () => this.setState({ lang: 'en' }),
+      idBtnStyle: lang === 'id' ? active : idle,
+      enBtnStyle: lang === 'en' ? active : idle,
+      waLink: waUrl(wa, t.waGeneral),
+      waPartnerLink: waUrl(wa, t.waPartner),
+      waTrackLink: waUrl(waCC, t.waTrack),
+      socials,
+      fWeight: st.fWeight, onWeight: setF('fWeight'),
+      fOrigin: st.fOrigin, onOrigin: setF('fOrigin'),
+      fDest: st.fDest, onDest: setF('fDest'),
+      fMode: modeOptions[st.fModeIdx] || modeOptions[0],
+      onMode: (e) => this.setState({ fModeIdx: modeOptions.indexOf(e.target.value), formError: '' }),
+      modeOptions,
+      fIns: insOptions[st.fInsIdx] || insOptions[0],
+      onIns: (e) => this.setState({ fInsIdx: insOptions.indexOf(e.target.value), formError: '' }),
+      insOptions,
+      fCompany: st.fCompany, onCompany: setF('fCompany'),
+      fNotes: st.fNotes, onNotes: setF('fNotes'),
+      formError: st.formError,
+      submitQuote,
+      railRef: this.railRef,
+      railPrev: () => scroll(-1),
+      railNext: () => scroll(1)
+    };
+  }
+}
+</script>
+</body>
+</html>
