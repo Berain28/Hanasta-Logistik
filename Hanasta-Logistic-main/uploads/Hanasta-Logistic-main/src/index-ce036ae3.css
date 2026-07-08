@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #0B1D3A;
+  --color-charcoal: #36454F;
+  --color-platinum: #E5E4E2;
+  --color-offwhite: #FAFAFA;
+  --font-sans: "Inter", "Outfit", sans-serif;
+  --font-display: "Outfit", "Inter", sans-serif;
+}
+
+@utility tracking-luxury {
+  letter-spacing: 0.05em;
+}
+
+@utility hero-gradient {
+  background: linear-gradient(90deg, rgba(255,255,255,1) 40%, rgba(255,255,255,0.2) 100%);
+}
+
+@utility hero-gradient-dark {
+  background: linear-gradient(90deg, rgba(11,29,58,1) 30%, rgba(11,29,58,0.25) 100%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAFAFA;
+}
+::-webkit-scrollbar-thumb {
+  background: #0B1D3A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1a3359;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: #FAFAFA;
+  color: #36454F;
+  overflow-x: hidden;
+}
+
+/* Luxury slide fade animations */
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUpIn 0.8s ease-out forwards;
+}
+
+@keyframes fadeUpIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

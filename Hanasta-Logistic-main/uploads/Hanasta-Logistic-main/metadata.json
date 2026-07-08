@@ -1,0 +1,6 @@
+{
+  "name": "Hanasta Logistics",
+  "description": "Website resmi Hanasta Logistics (Hanalog.id) - Solusi Logistik Skala Besar, Tanpa Batas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
